@@ -35,7 +35,9 @@ npm run lint
 
 首页卡片与详情页均使用统一的 1:1 正方形图框。图片通过 `object-fit: contain` 按长边完整适配，不裁切、不拉伸，空余区域使用 `#111` 深色背景。
 
-首页卡片使用 `public/thumbs/` 中最长边 720px 的 WebP 缩略图，并采用懒加载与异步解码；详情页继续使用 `public/images/` 中的原始 JPG。预生成的缩略图随仓库提交，正常构建不需要 Python。若更新了原始例图，可在安装 Pillow 后重新生成：
+首页卡片使用 `public/thumbs/` 中最长边 720px 的 WebP 缩略图，并采用懒加载与异步解码；详情页继续使用 `public/images/` 中的原始 JPG。
+
+卡片图片还通过共享的 IntersectionObserver 维护视口上下各 900px 的加载缓冲区。远离该区域的图片会替换为 1×1 透明占位图，使浏览器可以回收页面持有的解码位图；重新接近视口时自动恢复缩略图。卡片 DOM、文字和方形图框始终保留，因此不会改变搜索结果或列表高度。浏览器 HTTP 缓存仍由浏览器自行管理。预生成的缩略图随仓库提交，正常构建不需要 Python。若更新了原始例图，可在安装 Pillow 后重新生成：
 
 ```bash
 python3 scripts/generate_thumbnails.py

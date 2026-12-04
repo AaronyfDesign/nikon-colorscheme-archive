@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Aperture, ArrowUpRight, Database, Folder } from 'lucide-react';
 import { archive, evidenceMeta } from '../lib/archive.js';
+import ViewportImage from './ViewportImage.jsx';
 
 export function ArchiveLayout({ children }) {
   const location = useLocation();
@@ -53,7 +54,7 @@ export function RecipeCard({ recipe }) {
     <article className="recipe-card">
       <Link to={`/recipe/${recipe.id}`} className="recipe-card-link" aria-label={`查看 ${recipe.fullName}`}>
         <div className="recipe-image-wrap">
-          <img src={recipe.thumbnail} alt={`${recipe.fullName} 官方例图`} loading="lazy" decoding="async" />
+          <ViewportImage src={recipe.thumbnail} alt={`${recipe.fullName} 官方例图`} />
           <span className="image-open">查看方案 <ArrowUpRight size={15} /></span>
         </div>
         <div className="recipe-card-body">
