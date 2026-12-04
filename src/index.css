@@ -246,7 +246,7 @@ button, input, select { border-radius: 0; }
 .curve-layout { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(220px, .7fr); gap: 30px; align-items: start; }
 .curve-chart { width: 100%; padding: 12px; background: #222; border: 1px solid #444; }
 .curve-chart svg { display: block; width: 100%; aspect-ratio: 1; }
-.curve-chart polyline { fill: none; stroke: var(--yellow); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.curve-chart .curve-line { fill: none; stroke: var(--yellow); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .curve-chart line { stroke: #3d3d3d; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .curve-chart line.curve-diagonal { stroke: #555; stroke-dasharray: 4 4; }
 .curve-chart circle { fill: var(--yellow); stroke: #222; stroke-width: 1; vector-effect: non-scaling-stroke; }

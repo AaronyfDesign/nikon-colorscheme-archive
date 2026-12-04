@@ -1,4 +1,5 @@
 import { AlertTriangle, Check, Minus } from 'lucide-react';
+import { createToneCurvePath } from '../lib/curve.js';
 import { displaySigned, formatNumber } from '../lib/archive.js';
 
 const publicRows = [
@@ -129,14 +130,14 @@ export function ColorGrading({ grading }) {
 
 export function ToneCurve({ curve }) {
   if (!curve?.points?.length) return <div className="inline-empty">此文件未使用自定义色调曲线，影调参数按基础滑块解读。</div>;
-  const points = curve.points.map((point) => `${point.x},${255 - point.y}`).join(' ');
+  const curvePath = createToneCurvePath(curve.points);
   return (
     <div className="curve-layout">
       <div className="curve-chart">
         <svg viewBox="0 0 255 255" role="img" aria-label="NP3 自定义色调曲线">
           {[0, 64, 128, 192, 255].map((position) => <g key={position}><line x1={position} y1="0" x2={position} y2="255" /><line x1="0" y1={position} x2="255" y2={position} /></g>)}
           <line className="curve-diagonal" x1="0" y1="255" x2="255" y2="0" />
-          <polyline className="curve-line" points={points} />
+          <path className="curve-line" d={curvePath} strokeLinecap="round" strokeLinejoin="round" />
           {curve.points.map((point, index) => <circle key={`${point.x}-${point.y}-${index}`} cx={point.x} cy={255 - point.y} r="3" />)}
         </svg>
         <div className="curve-axis"><span>输入 0</span><span>128</span><span>255</span></div>
