@@ -48,12 +48,12 @@ export function EvidenceBadge({ status, verbose = false }) {
   return <span className={`evidence-badge evidence-${status}`}>{verbose ? meta.label : meta.short}</span>;
 }
 
-export function RecipeCard({ recipe, index }) {
+export function RecipeCard({ recipe }) {
   return (
     <article className="recipe-card">
       <Link to={`/recipe/${recipe.id}`} className="recipe-card-link" aria-label={`查看 ${recipe.fullName}`}>
         <div className="recipe-image-wrap">
-          <img src={recipe.image} alt={`${recipe.fullName} 官方例图`} loading={index < 6 ? 'eager' : 'lazy'} />
+          <img src={recipe.thumbnail} alt={`${recipe.fullName} 官方例图`} loading="lazy" decoding="async" />
           <span className="image-open">查看方案 <ArrowUpRight size={15} /></span>
         </div>
         <div className="recipe-card-body">

@@ -10,6 +10,7 @@ export const archive = {
   recipes: source.recipes.map((recipe) => ({
     ...recipe,
     image: `${baseUrl}images/${recipe.id.toLowerCase()}.jpg`,
+    thumbnail: `${baseUrl}thumbs/${recipe.id.toLowerCase()}.webp`,
   })),
 };
 

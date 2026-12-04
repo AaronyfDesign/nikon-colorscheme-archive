@@ -31,9 +31,15 @@ npm run lint
 - 142 款已匹配 NP3 的方案提供 GitHub 源文件及下载链接。
 - 公开网页参数与 NP3 解析值分别保留；不一致项明确标记，不互相覆盖。
 
-## 图片规则
+## 图片规则与加载性能
 
 首页卡片与详情页均使用统一的 1:1 正方形图框。图片通过 `object-fit: contain` 按长边完整适配，不裁切、不拉伸，空余区域使用 `#111` 深色背景。
+
+首页卡片使用 `public/thumbs/` 中最长边 720px 的 WebP 缩略图，并采用懒加载与异步解码；详情页继续使用 `public/images/` 中的原始 JPG。预生成的缩略图随仓库提交，正常构建不需要 Python。若更新了原始例图，可在安装 Pillow 后重新生成：
+
+```bash
+python3 scripts/generate_thumbnails.py
+```
 
 ## GitHub Pages
 
