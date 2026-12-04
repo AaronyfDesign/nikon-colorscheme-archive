@@ -1,0 +1,50 @@
+# 尼康云创色彩方案研究档案
+
+完全本地开发的静态资料站，将尼康云创公开例图、创作者说明、网页参数与 NP3 文件解析结果放在同一页面。项目不依赖 NoCode、后端服务或远程图片。
+
+## 本地运行
+
+```bash
+npm install
+npm run dev
+```
+
+终端会显示本地访问地址。生产构建与预览：
+
+```bash
+npm run build
+npm run preview
+```
+
+代码检查：
+
+```bash
+npm run lint
+```
+
+## 内容与功能
+
+- 151 款色彩方案、74 位创作者与本地官方例图。
+- 名称、作者、描述、别名和标签组合搜索。
+- 创作动机、场景、色彩/反差、证据状态筛选和排序。
+- 详情页展示作者说明、拍摄信息、公开参数、8 色调整、分区注色和色调曲线。
+- 142 款已匹配 NP3 的方案提供 GitHub 源文件及下载链接。
+- 公开网页参数与 NP3 解析值分别保留；不一致项明确标记，不互相覆盖。
+
+## 图片规则
+
+首页卡片与详情页均使用统一的 1:1 正方形图框。图片通过 `object-fit: contain` 按长边完整适配，不裁切、不拉伸，空余区域使用 `#111` 深色背景。
+
+## GitHub Pages
+
+线上地址：[https://aaronyfdesign.github.io/nikon-colorscheme-archive/](https://aaronyfdesign.github.io/nikon-colorscheme-archive/)
+
+仓库使用 `.github/workflows/deploy.yml` 自动构建并部署。推送到 `main` 分支后，GitHub Actions 会依次执行依赖安装、代码检查、生产构建和 Pages 发布。生产构建使用 `/nikon-colorscheme-archive/` 作为资源基础路径。
+
+`npm run build` 后，也可以将 `dist/` 整体发布到任意静态文件服务器。路由使用 HashRouter，不需要服务端重写规则。
+
+## 资料来源与边界
+
+- 例图、作者文字和网页参数来自[尼康云创中国站](https://imagingcloud.nikon.com.cn/)公开页面。
+- NP3 文件来自 [shouryan01/Nikon-Recipes](https://github.com/shouryan01/Nikon-Recipes) 公开仓库。
+- 本站为独立研究档案，不隶属于尼康。定性场景标签不是统一 RAW 条件下的实测结论。
