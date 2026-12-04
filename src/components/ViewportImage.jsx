@@ -1,17 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 
 const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
-const VIEWPORT_BUFFER = '900px 0px';
-const observerCallbacks = new WeakMap();
-let sharedObserver;
+const LOAD_BUFFER = '1400px 0px';
+const RECYCLE_BUFFER = '2200px 0px';
+const loadCallbacks = new WeakMap();
+const recycleCallbacks = new WeakMap();
+let loadObserver;
+let recycleObserver;
 
-function getObserver() {
-  if (!sharedObserver) {
-    sharedObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => observerCallbacks.get(entry.target)?.(entry.isIntersecting));
-    }, { rootMargin: VIEWPORT_BUFFER });
+function getLoadObserver() {
+  if (!loadObserver) {
+    loadObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) loadCallbacks.get(entry.target)?.();
+      });
+    }, { rootMargin: LOAD_BUFFER });
   }
-  return sharedObserver;
+  return loadObserver;
+}
+
+function getRecycleObserver() {
+  if (!recycleObserver) {
+    recycleObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) recycleCallbacks.get(entry.target)?.();
+      });
+    }, { rootMargin: RECYCLE_BUFFER });
+  }
+  return recycleObserver;
 }
 
 export default function ViewportImage({ src, alt }) {
@@ -24,11 +40,40 @@ export default function ViewportImage({ src, alt }) {
       setNearViewport(true);
       return undefined;
     }
-    observerCallbacks.set(image, setNearViewport);
-    getObserver().observe(image);
+
+    let idleId = null;
+    let timerId = null;
+    const cancelRecycle = () => {
+      if (idleId !== null) window.cancelIdleCallback(idleId);
+      if (timerId !== null) window.clearTimeout(timerId);
+      idleId = null;
+      timerId = null;
+    };
+    const load = () => {
+      cancelRecycle();
+      setNearViewport(true);
+    };
+    const recycle = () => {
+      if (idleId !== null || timerId !== null) return;
+      const release = () => {
+        idleId = null;
+        timerId = null;
+        setNearViewport(false);
+      };
+      if ('requestIdleCallback' in window) idleId = window.requestIdleCallback(release, { timeout: 600 });
+      else timerId = window.setTimeout(release, 150);
+    };
+
+    loadCallbacks.set(image, load);
+    recycleCallbacks.set(image, recycle);
+    getLoadObserver().observe(image);
+    getRecycleObserver().observe(image);
     return () => {
-      sharedObserver?.unobserve(image);
-      observerCallbacks.delete(image);
+      cancelRecycle();
+      loadObserver?.unobserve(image);
+      recycleObserver?.unobserve(image);
+      loadCallbacks.delete(image);
+      recycleCallbacks.delete(image);
     };
   }, []);
 
