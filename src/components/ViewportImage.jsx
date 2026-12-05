@@ -36,6 +36,7 @@ export default function ViewportImage({ src, alt }) {
 
   useEffect(() => {
     const image = imageRef.current;
+    const observedFrame = image.parentElement;
     if (!('IntersectionObserver' in window)) {
       setNearViewport(true);
       return undefined;
@@ -64,16 +65,16 @@ export default function ViewportImage({ src, alt }) {
       else timerId = window.setTimeout(release, 150);
     };
 
-    loadCallbacks.set(image, load);
-    recycleCallbacks.set(image, recycle);
-    getLoadObserver().observe(image);
-    getRecycleObserver().observe(image);
+    loadCallbacks.set(observedFrame, load);
+    recycleCallbacks.set(observedFrame, recycle);
+    getLoadObserver().observe(observedFrame);
+    getRecycleObserver().observe(observedFrame);
     return () => {
       cancelRecycle();
-      loadObserver?.unobserve(image);
-      recycleObserver?.unobserve(image);
-      loadCallbacks.delete(image);
-      recycleCallbacks.delete(image);
+      loadObserver?.unobserve(observedFrame);
+      recycleObserver?.unobserve(observedFrame);
+      loadCallbacks.delete(observedFrame);
+      recycleCallbacks.delete(observedFrame);
     };
   }, []);
 
@@ -82,7 +83,6 @@ export default function ViewportImage({ src, alt }) {
       ref={imageRef}
       src={nearViewport ? src : TRANSPARENT_PIXEL}
       alt={alt}
-      loading="lazy"
       decoding="async"
       data-viewport-active={nearViewport ? 'true' : 'false'}
     />
