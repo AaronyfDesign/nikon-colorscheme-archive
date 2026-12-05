@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
 const LOAD_BUFFER = '1400px 0px';
 const RECYCLE_BUFFER = '2200px 0px';
 const loadCallbacks = new WeakMap();
@@ -31,12 +30,11 @@ function getRecycleObserver() {
 }
 
 export default function ViewportImage({ src, alt }) {
-  const imageRef = useRef(null);
+  const frameRef = useRef(null);
   const [nearViewport, setNearViewport] = useState(false);
 
   useEffect(() => {
-    const image = imageRef.current;
-    const observedFrame = image.parentElement;
+    const observedFrame = frameRef.current;
     if (!('IntersectionObserver' in window)) {
       setNearViewport(true);
       return undefined;
@@ -79,12 +77,12 @@ export default function ViewportImage({ src, alt }) {
   }, []);
 
   return (
-    <img
-      ref={imageRef}
-      src={nearViewport ? src : TRANSPARENT_PIXEL}
-      alt={alt}
-      decoding="async"
+    <div
+      ref={frameRef}
+      className="viewport-image-content"
       data-viewport-active={nearViewport ? 'true' : 'false'}
-    />
+    >
+      {nearViewport ? <img src={src} alt={alt} decoding="async" /> : null}
+    </div>
   );
 }
