@@ -12,9 +12,9 @@ const extraLabels = {
 
 function ExifPanel({ exif }) {
   const items = [
-    ['曝光时间', exif.exposureTime ? `${exif.exposureTime} 秒` : null],
+    ['快门速度', exif.exposureTime ? `${exif.exposureTime} 秒` : null],
     ['光圈', exif.fNumber ? `f/${exif.fNumber}` : null],
-    ['焦距', exif.focalLength], ['ISO', exif.iso], ['曝光补偿', exif.exposureBiasValue ? `${exif.exposureBiasValue} EV` : null],
+    ['焦距', exif.focalLength], ['ISO 感光度', exif.iso], ['曝光补偿', exif.exposureBiasValue ? `${exif.exposureBiasValue} EV` : null],
     ['白平衡', exif.whiteBalance], ['对焦模式', exif.focusMode], ['动态 D-Lighting', exif.activeDLighting],
   ].filter(([, value]) => value !== null && value !== undefined && value !== '');
   return (
@@ -43,8 +43,8 @@ export default function RecipeDetail() {
   const extraParams = Object.entries(extraLabels).filter(([key]) => recipe.publicParams[key] !== undefined);
   const tabs = [
     { id: 'parameters', label: '基础参数对照' },
-    { id: 'blender', label: '8 色调整' },
-    { id: 'grading', label: '分区注色' },
+    { id: 'blender', label: '颜色混合器' },
+    { id: 'grading', label: '颜色分级' },
     { id: 'curve', label: '色调曲线' },
   ];
 
@@ -102,7 +102,7 @@ export default function RecipeDetail() {
           <div className="detail-section-title"><span>02</span><div><h2>色彩方案内容</h2><p>公开参数与真实文件各自保留，差异不合并。</p></div></div>
           <div className="recipe-content-main">
             <div className="picture-control-bar">
-              <div><span>优化校准设定名称</span><strong>{recipe.publicParams.settingName || np3?.internalName || recipe.name}</strong></div>
+              <div><span>优化校准</span><strong>{recipe.publicParams.settingName || np3?.internalName || recipe.name}</strong></div>
               <div><span>原始优化校准</span><strong>{recipe.publicParams.baseName || '网页未公开'}</strong></div>
               <div><span>NP3 文件</span><strong>{np3?.fileName || '当前快照缺失'}</strong></div>
             </div>
@@ -120,7 +120,7 @@ export default function RecipeDetail() {
             )}
             <div className={`evidence-explainer evidence-box-${recipe.evidenceStatus}`}>
               {recipe.evidenceStatus === 'matched' ? <Check size={20} /> : <Info size={20} />}
-              <div><strong>{status.label}</strong><p>{status.description}。NP3 高级调整为文件解析结果；作者文字中的色彩坐标仅是定性导航，不代表统一 RAW 实测。</p>{np3 && <small>SHA-256 · {np3.sha256}</small>}</div>
+              <div><strong>{status.label}</strong><p>{status.description}。NP3 高级调整为文件解析结果；作者文字中的色彩与明暗描述仅作定性参考，不代表统一 RAW 实测。</p>{np3 && <small>SHA-256 · {np3.sha256}</small>}</div>
             </div>
           </div>
         </section>

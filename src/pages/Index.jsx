@@ -5,12 +5,12 @@ import { archive, sceneOptions } from '../lib/archive.js';
 
 const PAGE_SIZE = 24;
 const toneOptions = [
-  { value: 'sat:-1', label: '低色彩浓度' },
-  { value: 'sat:0', label: '色彩浓度适中' },
-  { value: 'sat:1', label: '高色彩浓度' },
-  { value: 'contrast:-1', label: '低明暗反差' },
-  { value: 'contrast:0', label: '明暗反差适中' },
-  { value: 'contrast:1', label: '高明暗反差' },
+  { value: 'sat:-1', label: '低饱和度' },
+  { value: 'sat:0', label: '饱和度适中' },
+  { value: 'sat:1', label: '高饱和度' },
+  { value: 'contrast:-1', label: '低对比度' },
+  { value: 'contrast:0', label: '对比度适中' },
+  { value: 'contrast:1', label: '高对比度' },
 ];
 
 function FilterSelect({ label, value, onChange, children }) {
@@ -111,7 +111,8 @@ export default function Index() {
           <div className="search-note">支持组合关键词，例如「人像 低饱和」</div>
         </div>
 
-        <div className="category-rail" aria-label="按创作动机分类">
+        <p className="section-note">A–J 分类、场景与取向筛选为本站研究整理，并非尼康官方分类。</p>
+        <div className="category-rail" aria-label="按创作动机分类，本站研究整理">
           <button className={category === 'all' ? 'selected' : ''} onClick={() => update(setCategory)('all')}>
             <span>全部</span><small>{recipes.length}</small>
           </button>
@@ -130,7 +131,7 @@ export default function Index() {
               <option value="all">全部场景</option>
               {scenes.map((item) => <option key={item} value={item}>{item}</option>)}
             </FilterSelect>
-            <FilterSelect label="色彩与反差" value={tone} onChange={update(setTone)}>
+            <FilterSelect label="饱和度与对比度" value={tone} onChange={update(setTone)}>
               <option value="all">全部取向</option>
               {toneOptions.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
             </FilterSelect>
@@ -181,8 +182,8 @@ export default function Index() {
         </div>
         <div className="method-grid">
           <article><span>01</span><h3>公开页面</h3><p>保留官方例图、作者说明、推荐场景与网页公开的优化校准参数，不用二手转述替代原文。</p></article>
-          <article><span>02</span><h3>真实 NP3</h3><p>解析基础影调、8 色 Color Blender、三段 Color Grading 与自定义色调曲线，呈现文件中真正存储的调整。</p></article>
-          <article><span>03</span><h3>证据边界</h3><p>{meta.np3Consistent} 款基础参数一致，{meta.np3Review} 款保留差异待核，{meta.np3Missing} 款明确标记缺失；不混用来源，也不把定性坐标当作统一实测。</p></article>
+          <article><span>02</span><h3>真实 NP3</h3><p>解析基础影调、颜色混合器（Color Blender）、颜色分级（Color Grading）与自定义色调曲线，呈现文件中真正存储的调整。</p></article>
+          <article><span>03</span><h3>证据边界</h3><p>{meta.np3Consistent} 款基础参数一致，{meta.np3Review} 款保留差异待核，{meta.np3Missing} 款明确标记缺失；不混用来源，也不把定性描述当作统一实测。</p></article>
         </div>
       </section>
     </ArchiveLayout>

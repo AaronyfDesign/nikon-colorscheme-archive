@@ -38,11 +38,11 @@ function actualValue(value, hasCurve) {
 
 export function ParameterComparison({ recipe }) {
   const np3 = recipe.np3;
-  if (!np3) return <div className="inline-empty">当前文件快照中没有可对照的 NP3，以下仅保留网页公开参数。</div>;
+  if (!np3) return <div className="inline-empty">当前文件快照中没有可对照的 NP3，无法展示基础参数对照。</div>;
   return (
     <div className="parameter-table-wrap">
       <table className="parameter-table">
-        <thead><tr><th>设定项目</th><th>网页公开值</th><th>NP3 解析值</th><th>核对</th></tr></thead>
+        <thead><tr><th>优化校准设定项目</th><th>网页公开值</th><th>NP3 解析值</th><th>核对</th></tr></thead>
         <tbody>
           {publicRows.filter((row) => recipe.publicParams[row.key] !== undefined).map((row) => {
             const difference = np3.differences?.find((item) => item.field === row.key || item.field === row.np3Key);
